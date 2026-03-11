@@ -1,0 +1,7 @@
+
+> widron@0.0.0 lint
+> tsc --noEmit
+
+src/components/AdminUpload.tsx(283,18): error TS2339: Property 'id' does not exist on type 'unknown'.
+src/components/AdminUpload.tsx(431,21): error TS2322: Type '{ key: any; item: any; editingId: any; editAlt: any; editSpan: any; setEditAlt: any; setEditSpan: any; handleUpdate: (id: string) => Promise<void>; setEditingId: any; startEditing: (item: MediaItem) => void; handleDelete: (id: string) => Promise<...>; }' is not assignable to type 'SortableMediaItemProps'.
+  Property 'key' does not exist on type 'SortableMediaItemProps'.

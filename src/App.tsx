@@ -1,3 +1,4 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Hero } from "./components/Hero";
 import { Features } from "./components/Features";
@@ -5,10 +6,11 @@ import { Pricing } from "./components/Pricing";
 import { Gallery } from "./components/Gallery";
 import { Contact } from "./components/Contact";
 import { Footer } from "./components/Footer";
+import { AdminUpload } from "./components/AdminUpload";
 
-export default function App() {
+function Home() {
   return (
-    <div className="min-h-screen bg-neutral-950 text-neutral-50 font-sans selection:bg-orange-500/30">
+    <>
       <Navbar />
       <main>
         <Hero />
@@ -18,6 +20,25 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-    </div>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen bg-neutral-950 text-neutral-50 font-sans selection:bg-orange-500/30">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/admin" element={
+            <>
+              <Navbar />
+              <AdminUpload />
+              <Footer />
+            </>
+          } />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
