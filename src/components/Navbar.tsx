@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Plane } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -30,9 +30,8 @@ export function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <Plane className="w-8 h-8 text-orange-500" />
-            <span className="text-2xl font-bold tracking-tighter">DRONTEC</span>
+          <div className="flex items-center">
+            <img src="/logo.png" alt="Widron Logo" className="h-16 md:h-20 w-auto" />
           </div>
 
           {/* Desktop Nav */}

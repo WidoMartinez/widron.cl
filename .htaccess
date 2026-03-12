@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Si la peticion va a /api/*, mandarlo a api.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^api/(.*)$ api.php [L,QSA]
+
+# Para React Router (cualquier ruta no existente se manda al index.html)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.html [L,QSA]

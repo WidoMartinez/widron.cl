@@ -59,7 +59,7 @@ export function Features() {
             Tecnología aérea al servicio de tu proyecto
           </h3>
           <p className="text-neutral-400 text-lg">
-            En Drontec combinamos equipos de última generación con experiencia
+            En Widron combinamos equipos de última generación con experiencia
             técnica para entregar resultados excepcionales en Temuco y toda la
             Araucanía.
           </p>

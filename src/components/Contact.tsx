@@ -1,7 +1,36 @@
 import { motion } from "motion/react";
 import { Send, Phone, Mail, MapPin } from "lucide-react";
+import React, { useState } from "react";
 
 export function Contact() {
+  const [formData, setFormData] = useState({
+    name: "",
+    phone: "",
+    email: "",
+    service: "",
+    message: "",
+  });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    setFormData((prev) => ({ ...prev, [id]: value }));
+  };
+
+  const handleWhatsAppSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    // Validar nombre y mensaje al menos
+    if (!formData.name || !formData.message) {
+      alert("Por favor ingresa al menos tu nombre y el mensaje del proyecto.");
+      return;
+    }
+
+    const tel = "56964355581"; // Sin el +
+    const text = `Hola *Widron*! 👋%0A%0AMi nombre es *${formData.name}*.%0AEstoy interesado en sus servicios de drones.%0A%0A*Detalles:*%0A- Teléfono: ${formData.phone || "No indicado"}%0A- Email: ${formData.email || "No indicado"}%0A- Servicio de interés: ${formData.service || "No especificado"}%0A%0A*Mensaje:*%0A${formData.message}`;
+    
+    const whatsappUrl = `https://wa.me/${tel}?text=${text}`;
+    window.open(whatsappUrl, "_blank");
+  };
   return (
     <section
       id="contacto"
@@ -37,7 +66,7 @@ export function Contact() {
                   <h4 className="text-white font-bold mb-1">
                     Teléfono / WhatsApp
                   </h4>
-                  <p className="text-neutral-400">+56 9 1234 5678</p>
+                  <p className="text-neutral-400">+56964355581</p>
                 </div>
               </div>
 
@@ -47,7 +76,7 @@ export function Contact() {
                 </div>
                 <div>
                   <h4 className="text-white font-bold mb-1">Email</h4>
-                  <p className="text-neutral-400">contacto@drontec.cl</p>
+                  <p className="text-neutral-400">contacto@widron.cl</p>
                 </div>
               </div>
 
@@ -73,7 +102,7 @@ export function Contact() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="bg-neutral-950 p-8 md:p-10 rounded-3xl border border-white/5 shadow-2xl"
           >
-            <form className="space-y-6" onSubmit={(e) => e.preventDefault()}>
+            <form className="space-y-6" onSubmit={handleWhatsAppSubmit}>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-2">
                   <label
@@ -85,8 +114,11 @@ export function Contact() {
                   <input
                     type="text"
                     id="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
                     className="w-full bg-neutral-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors"
                     placeholder="Ej. Juan Pérez"
+                    required
                   />
                 </div>
                 <div className="space-y-2">
@@ -99,6 +131,8 @@ export function Contact() {
                   <input
                     type="tel"
                     id="phone"
+                    value={formData.phone}
+                    onChange={handleInputChange}
                     className="w-full bg-neutral-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors"
                     placeholder="+56 9..."
                   />
@@ -115,6 +149,8 @@ export function Contact() {
                 <input
                   type="email"
                   id="email"
+                  value={formData.email}
+                  onChange={handleInputChange}
                   className="w-full bg-neutral-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors"
                   placeholder="tu@email.com"
                 />
@@ -129,6 +165,8 @@ export function Contact() {
                 </label>
                 <select
                   id="service"
+                  value={formData.service}
+                  onChange={handleInputChange}
                   className="w-full bg-neutral-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors appearance-none"
                 >
                   <option value="">Selecciona un pack o servicio...</option>
@@ -150,8 +188,11 @@ export function Contact() {
                 <textarea
                   id="message"
                   rows={4}
+                  value={formData.message}
+                  onChange={handleInputChange}
                   className="w-full bg-neutral-900 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500 transition-colors resize-none"
                   placeholder="Cuéntanos dónde es, qué necesitas grabar, fechas estimadas..."
+                  required
                 ></textarea>
               </div>
 
